@@ -7,9 +7,13 @@ bool isValid(string s) {
     stack<char> st;
 
     for (char c : s) {
+
+        // Opening brackets
         if (c == '(' || c == '{' || c == '[') {
             st.push(c);
         }
+
+        // Closing brackets
         else {
             if (st.empty())
                 return false;
@@ -26,7 +30,8 @@ bool isValid(string s) {
         }
     }
 
-    return true;
+    // Stack must be empty after processing everything
+    return st.empty();
 }
 
 int main() {
